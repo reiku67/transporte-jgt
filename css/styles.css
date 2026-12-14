@@ -67,6 +67,10 @@ h1{margin:0;font-family:var(--font-display);font-size:clamp(30px,3.8vw,48px);lin
   .hero-split .btn-light:hover{background:#e3e9f1;box-shadow:0 6px 16px rgba(0,0,0,.3)}
   .link-arrow:hover{text-decoration-color:#fff}
 }
+/* Pantallas muy anchas (o zoom muy alejado): la foto termina donde termina el contenido, no en el borde de la pantalla */
+@media (width >= 1800px){
+  .hero-media{grid-column:3}
+}
 @media (width <= 860px){
   .hero-split{grid-template-columns:1fr;border-block-start:0}
   .hero-media{grid-column:1;grid-row:1;align-self:auto;min-block-size:0;aspect-ratio:16/9}
