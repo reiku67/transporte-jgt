@@ -42,18 +42,8 @@
 .gal img{inline-size:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
 .gal figcaption{margin-block-start:10px;font-family:var(--font-display);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 
-/* Contacto + equipo */
-.cta-band{background:var(--accent);color:#fff}
-.cta-band .wrap{padding-block:clamp(40px,5vw,64px)}
-.cta-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
-.cta-row h2{margin:0;font-size:clamp(24px,2.8vw,32px);color:#fff}
-.cta-row p{margin:10px 0 0;font-size:17px;color:rgba(255,255,255,.88)}
-.cta-band .btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-block-size:44px;border-color:#fff;color:#fff}
-
 @media (hover:hover){
-  .svc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,35,64,.12);border-color:var(--line-strong)}
-  .cta-band .btn-ghost:hover{background:#fff;color:var(--accent)}
-}
+  .svc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,35,64,.12);border-color:var(--line-strong)}}
 @media (width <= 640px){
   .svc-grid{grid-template-columns:1fr 1fr;gap:10px}
   .svc div{padding:12px 14px 16px}
@@ -61,8 +51,6 @@
   .svc h3{font-size:15px}
   .gal{grid-template-columns:1fr 1fr;gap:12px}
   .gal figcaption{font-size:12px;letter-spacing:.06em}
-  .cta-row{flex-direction:column;align-items:stretch}
-  .cta-band .btn-ghost{inline-size:100%}
 }
 @media (width <= 360px){
   .svc-grid{grid-template-columns:1fr}
@@ -81,7 +69,8 @@
       <img src="/img/timol.webp" alt="Logo Timol" width="270" height="118">
     </a>
     <nav aria-label="Navegación principal">
-      <a class="link" href="/#servicios">Servicios</a>
+      <a class="link" href="/transporte/">Transporte</a>
+      <a class="link" href="/mantenimiento-de-bases/" aria-current="page">Mantenimiento</a>
     </nav>
   </div>
 </header>
@@ -92,9 +81,6 @@
       <p class="hero-sub">Instalaciones · Mantenimiento · Asistencia técnica</p>
       <h1>Mantenimiento de bases</h1>
       <p class="lead">Servicios eléctricos, de climatización, sanitarios y de asistencia técnica de equipos para bases operativas.</p>
-      <div class="actions">
-        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
-      </div>
     </div>
     <img class="photo" src="/img/mantenimiento-de-bases/hero-960.webp" srcset="/img/mantenimiento-de-bases/hero-480.webp 480w, /img/mantenimiento-de-bases/hero-800.webp 800w, /img/mantenimiento-de-bases/hero-960.webp 960w, /img/mantenimiento-de-bases/hero-1200.webp 1200w" sizes="(max-width:860px) calc(100vw - 36px), (max-width:1248px) 55vw, 660px" alt="Operarios con equipo de protección lavando una pileta en una base" width="1200" height="750" fetchpriority="high" decoding="async">
   </section>
@@ -172,25 +158,12 @@
       </div>
     </div>
   </section>
-
-  <section class="cta-band">
-    <div class="wrap">
-      <div class="cta-row" data-reveal>
-        <div>
-          <h2>¿Tenés que mover equipos?</h2>
-          <p>Flota propia de hidrogrúas y carretones para cargas generales y pesadas.</p>
-        </div>
-        <a class="btn btn-ghost" href="/transporte/">Ver transporte</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap fgrid">
     <div>
       <img class="footer-logo" src="/img/JGT1.webp" alt="Transporte JGT" width="160" height="69" loading="lazy">
-      <a href="/contacto/">Contacto</a>
     </div>
     <div>
       <h4>Oficina</h4>
@@ -201,7 +174,8 @@
       <a href="https://maps.app.goo.gl/1Mv8xwG2wS7Np83u7" target="_blank" rel="noopener">Ruta 17, Añelo, Neuquén</a>
     </div>
     <div>
-      <h4>Redes</h4>
+      <h4>Contacto</h4>
+      <a href="/contacto/">Formulario de contacto</a>
       <a href="https://ar.linkedin.com/company/transporte-jgt-s-r-l-y-timol-s-r-l" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
