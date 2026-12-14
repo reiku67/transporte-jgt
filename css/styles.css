@@ -64,12 +64,13 @@ h1{margin:0;font-family:var(--font-display);font-size:clamp(30px,3.8vw,48px);lin
 .hero-split .btn-light{background:#fff;color:var(--bg-footer)}
 .hero-media{grid-column:3/5;grid-row:1;align-self:stretch;position:relative;overflow:hidden;min-block-size:clamp(360px,33vw,520px);background:color-mix(in srgb,#fff 10%,var(--bg-footer))}
 .hero-media img{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover;object-position:32% 50%;color:transparent}
-/* La foto se abre despacio hacia su encuadre: arranca cuando la imagen ya está decodificada (main.js pone .ready); solo transform */
+/* Acercamiento lento hacia la cabina, en el sentido en que viene el camión. Arranca cuando la imagen ya está
+   decodificada (main.js pone .ready). Solo transform + will-change: se mueve en la GPU sin re-rasterizar ni temblar */
 @media (prefers-reduced-motion:no-preference){
-  .js .hero-media img{transform-origin:32% 62%;transform:scale(1.16);backface-visibility:hidden}
-  .js .hero-media img.ready{animation:hero-drift 20s cubic-bezier(.3,.15,.25,1) both}
+  .hero-media img{transform-origin:30% 55%;will-change:transform}
+  .hero-media img.ready{animation:hero-drift 22s cubic-bezier(.4,0,.6,1) both}
 }
-@keyframes hero-drift{from{transform:scale(1.16)}to{transform:scale(1)}}
+@keyframes hero-drift{from{transform:scale(1)}to{transform:scale(1.12)}}
 .link-arrow{display:inline-flex;align-items:center;gap:6px;min-block-size:44px;font-weight:600;font-size:15px;color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45);transition:text-decoration-color .15s}
 @media (hover:hover){
   .hero-split .btn-light:hover{background:#e3e9f1;box-shadow:0 6px 16px rgba(0,0,0,.3)}
