@@ -53,7 +53,8 @@ h1{margin:0;font-family:var(--font-display);font-size:clamp(30px,3.8vw,48px);lin
 .lead{margin:18px 0 0;font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:var(--fg-muted);max-inline-size:48ch;text-wrap:pretty}
 .actions{display:flex;gap:12px;margin-block-start:28px;flex-wrap:wrap}
 .actions .btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:44px;text-align:center}
-.photo{inline-size:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+/* 16:10 = proporción real de las fotos de hero de las subpáginas: se ven completas, sin recorte */
+.photo{inline-size:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
 
 /* Hero de portada: panel azul que continúa el header + foto al corte hasta el borde derecho */
 .hero-split{display:grid;grid-template-columns:minmax(var(--gutter),1fr) minmax(0,calc((var(--wrap) - 2 * var(--gutter)) * .42)) minmax(0,calc((var(--wrap) - 2 * var(--gutter)) * .58)) minmax(var(--gutter),1fr);align-items:center;background:var(--bg-footer);color:#fff;border-block-start:1px solid rgba(255,255,255,.08)}
@@ -146,7 +147,6 @@ footer{position:relative;isolation:isolate;overflow:hidden;background:var(--bg-f
 
 @media (width <= 860px){
   .hero{grid-template-columns:1fr;gap:28px}
-  .photo{aspect-ratio:16/9}
 }
 
 /* Tablet (641–899px): métricas y logos en una fila */
@@ -173,7 +173,6 @@ footer{position:relative;isolation:isolate;overflow:hidden;background:var(--bg-f
   .hero{grid-template-columns:1fr;gap:24px;padding-block:32px 36px}
   .hero-sub{font-size:12px}
   .actions .btn{flex:1 1 160px}
-  .photo{aspect-ratio:16/10}
   .metrics{grid-template-columns:1fr;gap:20px;padding-block:40px}
   .grid4{grid-template-columns:1fr 1fr;gap:10px}
   .grid2{grid-template-columns:1fr}
