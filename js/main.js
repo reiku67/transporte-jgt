@@ -1,4 +1,13 @@
 (function () {
+  var img = document.querySelector('.hero-media img');
+  if (!img) return;
+  function start() { img.classList.add('ready'); }
+  if (img.decode) img.decode().then(start, start);
+  else if (img.complete) start();
+  else img.addEventListener('load', start, { once: true });
+})();
+
+(function () {
   var els = document.querySelectorAll('[data-reveal]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!('IntersectionObserver' in window) || reduce) {
