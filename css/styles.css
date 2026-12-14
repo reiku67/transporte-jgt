@@ -67,10 +67,11 @@ h1{margin:0;font-family:var(--font-display);font-size:clamp(30px,3.8vw,48px);lin
 /* Acercamiento lento hacia la cabina, en el sentido en que viene el camión. Arranca cuando la imagen ya está
    decodificada (main.js pone .ready). Solo transform + will-change: se mueve en la GPU sin re-rasterizar ni temblar */
 @media (prefers-reduced-motion:no-preference){
-  .hero-media img{transform-origin:30% 55%;will-change:transform}
+  .hero-media img{transform-origin:30% 55%;will-change:transform;backface-visibility:hidden;outline:1px solid transparent}
   .hero-media img.ready{animation:hero-drift 22s cubic-bezier(.4,0,.6,1) both}
 }
-@keyframes hero-drift{from{transform:scale(1)}to{transform:scale(1.12)}}
+/* rotate(.02deg) es imperceptible pero obliga a interpolar con suavizado en vez de redondear al píxel: evita que la foto "tiemble" en un zoom tan lento */
+@keyframes hero-drift{from{transform:translateZ(0) scale(1.005) rotate(.02deg)}to{transform:translateZ(0) scale(1.12) rotate(.02deg)}}
 .link-arrow{display:inline-flex;align-items:center;gap:6px;min-block-size:44px;font-weight:600;font-size:15px;color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45);transition:text-decoration-color .15s}
 @media (hover:hover){
   .hero-split .btn-light:hover{background:#e3e9f1;box-shadow:0 6px 16px rgba(0,0,0,.3)}
