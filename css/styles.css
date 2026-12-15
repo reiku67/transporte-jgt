@@ -8,7 +8,7 @@
   --header-h:64px;
   --space-section:clamp(56px,8vw,96px);
   --radius:2px;
-  --img-bg:color-mix(in srgb,var(--accent) 8%,var(--surface));
+  --img-bg:var(--bg-footer);
 }
 *{box-sizing:border-box}
 /* Como Wikipedia: al alejar el zoom la página no se estira más allá de --page-max; el resto queda como marco gris */
@@ -17,7 +17,7 @@ body{max-inline-size:var(--page-max);margin:0 auto;background:var(--bg);color:va
 a{color:var(--fg);text-decoration:none}
 @media (width > 1920px){html{background:#e4e8ee}body{min-block-size:100vh}}
 img{display:block;max-inline-size:100%;block-size:auto}
-/* Fotos: el hueco reservado se ve con un tono neutro hasta que llega la imagen (sin JS ni animación) */
+/* Fotos: el hueco reservado se ve azul oscuro hasta que llega la imagen (sin JS ni animación) */
 .photo,.card img,.equipo img,.svc img,.gal img{background:var(--img-bg);color:transparent}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{max-inline-size:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
@@ -128,9 +128,12 @@ h2{margin:clamp(16px,2vw,24px) 0 clamp(24px,3.4vw,40px);font-family:var(--font-d
   .marquee:hover .marquee-track{animation-play-state:paused}
 }
 
-/* Aparición suave al hacer scroll (solo con JS activo) */
-.js [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
-.js [data-reveal].in{opacity:1;transform:none}
+/* Esqueleto azul al hacer scroll (solo con JS activo): tarjetas, fotos y paneles arrancan como bloque
+   de color y se destapan al entrar en pantalla. Solo opacity; nada se desplaza ni aparece desde el blanco */
+.js [data-reveal]{position:relative}
+.js [data-reveal]::after{content:"";position:absolute;inset:0;z-index:1;background:var(--bg-footer);border-radius:inherit;pointer-events:none;transition:opacity .6s ease;transition-delay:calc(var(--i,0) * 90ms)}
+.js [data-reveal].in::after{opacity:0}
+.gal figure{border-radius:6px}
 
 /* Footer */
 footer{position:relative;isolation:isolate;overflow:hidden;background:var(--bg-footer);color:#c8d2df;font-size:15px}
@@ -223,7 +226,7 @@ footer{position:relative;isolation:isolate;overflow:hidden;background:var(--bg-f
 }
 @media (prefers-reduced-motion:reduce){
   *,::before,::after{transition-duration:.01ms!important;animation:none!important}
-  .js [data-reveal]{opacity:1;transform:none}
+  .js [data-reveal]::after{content:none}
   .marquee{-webkit-mask-image:none;mask-image:none}
   .marquee-track{display:block;inline-size:auto}
   .logos{flex-wrap:wrap}
